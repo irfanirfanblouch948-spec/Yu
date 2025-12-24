@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Irfan Legend WhatsApp Unban Tool</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#1e3c72,#2a5298);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  overflow:hidden;
+}
+.box{
+  width:90%;
+  max-width:400px;
+  background:rgba(0,0,0,.35);
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+  position:relative;
+  z-index:10;
+}
+h1{
+  text-align:center;
+  font-size:24px;
+  margin-bottom:15px;
+  font-weight:bold;
+  animation:colorShift 3s infinite alternate;
+}
+input,select,button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  font-size:15px;
+}
+input,select{background:#fff;color:#000}
+button{background:#00c6ff;color:#000;font-weight:bold;cursor:pointer}
+.note{font-size:12px;margin-top:10px;text-align:center;opacity:.8}
+.hidden{display:none}
+
+/* GOLD LIGHTS */
+.light{
+  position:fixed;
+  width:12px;
+  height:12px;
+  background:radial-gradient(circle,#ffd700,#ffb700,#b8860b);
+  border-radius:50%;
+  box-shadow:0 0 20px 8px gold;
+  animation:move 6s linear infinite;
+  opacity:.7;
+}
+@keyframes move{
+  from{transform:translateY(-10vh);opacity:0.8;}
+  to{transform:translateY(110vh);opacity:0;}
+}
+@keyframes colorShift{
+  0%{color:#FFD700;}
+  25%{color:#FF4500;}
+  50%{color:#00FFFF;}
+  75%{color:#FF1493;}
+  100%{color:#ADFF2F;}
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.9)}
+  to{opacity:1;transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+// Golden lights
+for(let i=0;i<25;i++){
+  const l=document.createElement('div');
+  l.className='light';
+  l.style.left=Math.random()*100+'vw';
+  l.style.animationDuration=(4+Math.random()*6)+'s';
+  document.body.appendChild(l);
+}
+</script>
+
+<!-- LOCK SCREEN -->
+<div class="box" id="lockBox">
+  <h1>🔒 Password Required</h1>
+  <input type="password" id="pass" placeholder="Enter Password">
+  <button onclick="checkPass()">Unlock</button>
+  <div class="note">Authorized users only</div>
+</div>
+
+<!-- MAIN SCREEN -->
+<div class="box hidden" id="mainBox" style="animation:fadeIn 1.2s ease">
+  <h1>Irfan Legend WhatsApp Unban Tool</h1>
+
+  <input type="text" id="number" placeholder="Your WhatsApp Number">
+
+  <select id="report">
+    <option value="">Select Unban Report</option>
+    <option value="1">Unban Report 1</option>
+    <option value="2">Unban Report 2</option>
+    <option value="3">Unban Report 3</option>
+    <option value="4">Unban Report 4</option>
+    <option value="5">Unban Report 5</option>
+    <option value="6">Unban Report 6</option>
+  </select>
+
+  <button onclick="sendMail()">Generate Report</button>
+  <div class="note">Report select کریں → Email خود کھل جائے گا</div>
+</div>
+
+<script>
+const PASSWORD = "4748";
+
+function checkPass(){
+  const p=document.getElementById('pass').value;
+
+  if(p===PASSWORD){
+    document.getElementById('lockBox').style.display='none';
+    const main=document.getElementById('mainBox');
+    main.classList.remove('hidden');
+
+    // 🔊 Urdu Voice (Android safe – on click)
+    if('speechSynthesis' in window){
+      speechSynthesis.cancel();
+      const v=new SpeechSynthesisUtterance(
+        'ویلکم بیک عرفان لیجنڈ، نمبر ان بین سسٹم میں خوش آمدید'
+      );
+      v.lang='ur-PK';
+      v.rate=0.9;
+      speechSynthesis.speak(v);
+    }
+  } else {
+    alert('Wrong Password');
+  }
+}
+
+function sendMail(){
+  var rep=document.getElementById('report').value;
+  if(rep===''){ alert('Select a report'); return; }
+
+  const emails={
+    1:'support@whatsapp.com',
+    2:'android@support.whatsapp.com',
+    3:'iphone@support.whatsapp.com',
+    4:'accessibility@whatsapp.com',
+    5:'privacy@whatsapp.com',
+    6:'legal@whatsapp.com'
+  };
+
+  const subjects={
+    1:'WhatsApp Account Unban Request',
+    2:'Android WhatsApp Ban Review',
+    3:'iPhone WhatsApp Unban Appeal',
+    4:'Accessibility Account Review Request',
+    5:'Privacy Related Unban Request',
+    6:'Legal WhatsApp Account Appeal'
+  };
+
+  const body =
+  'Hello WhatsApp Support, my number 923360564748 was mistakenly banned. Kindly review and restore my access. Thank you.';
+
+  window.location.href =
+    'mailto:'+emails[rep]
+    +'?subject='+encodeURIComponent(subjects[rep])
+    +'&body='+encodeURIComponent(body);
+}
+</script>
+
+</body>
+</html>
